@@ -61,7 +61,11 @@ void EchoPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
+#if QMMP_VERSION_INT < 0x20500
 void EchoPlugin::configure(quint32 freq, ChannelMap map)
+#else
+void EchoPlugin::configure(quint32 freq, const ChannelMap &map)
+#endif
 {
     if(channels() != map.count() || sampleRate() != freq)
     {

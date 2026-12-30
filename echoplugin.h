@@ -32,7 +32,11 @@ public:
     virtual ~EchoPlugin();
 
     virtual void applyEffect(Buffer *b) override final;
+#if QMMP_VERSION_INT < 0x20500
     virtual void configure(quint32 freq, ChannelMap map) override final;
+#else
+    virtual void configure(quint32 freq, const ChannelMap &map) override final;
+#endif
 
     void setDelay(int delay);
     void setFeedback(int feedback);
